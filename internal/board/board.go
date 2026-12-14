@@ -289,12 +289,14 @@ func (b *Board) runSound(cycles float64) {
 			b.sndCycles -= step
 			d := (float32(b.dac) - 128) / 128 * 0.4
 			s := float32(b.cvsd.out) / 32768 * 0.8
-			b.samples = append(b.samples, (d+s)*0.7)
+			v := (d + s) * 0.7
+			b.samples = append(b.samples, v, v) // the cabinet's one speaker, as stereo pairs
 		}
 	}
 }
 
-// DrainSamples returns the mono samples made since the last call.
+// DrainSamples returns the samples made since the last call, as
+// interleaved stereo pairs (both sides the same).
 func (b *Board) DrainSamples() []float32 {
 	s := b.samples
 	b.samples = nil
